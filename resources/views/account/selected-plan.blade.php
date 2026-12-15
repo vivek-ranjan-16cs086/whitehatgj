@@ -1,0 +1,34 @@
+@php
+    $chosen = $selection->scheme;
+    $amount = $chosen->monthly_amount ?? $selection->monthly_amount;
+@endphp
+<article class="plan chosen-plan">
+    <div class="account-heading">
+        <div><small>Your selected scheme</small><h2>{{ $chosen->name }}</h2></div>
+        <a href="{{ route('schemes.show', $chosen) }}">Review plan details ↗</a>
+    </div>
+    <div class="plan-facts">
+        <div>Monthly contribution<b>₹{{ number_format($amount, 2) }}</b></div>
+        <div>Duration<b>{{ $chosen->duration_months }} months</b></div>
+        <div>Total contributions<b>₹{{ number_format($amount * $chosen->duration_months, 2) }}</b></div>
+    </div>
+    @include('account.plan-methods')
+    <p>{{ $setup ? 'Complete KYC and get admin approval to request enrolment.' : 'Request enrolment to confirm this selection.' }} Payments start only after store activation.</p>
+    <div class="selection-actions">
+        @if($setup)
+            <a class="action" href="{{ route('verification.show') }}">{{ $customer->kyc_status === 'pending' ? 'Check review status' : 'Continue verification' }} →</a>
+        @else
+            <form method="post" action="{{ route('schemes.enrol', $chosen) }}">
+                @csrf
+                <input type="hidden" name="monthly_amount" value="{{ $amount }}">
+                <button class="action" type="submit">Request enrolment →</button>
+            </form>
+        @endif
+        <a href="{{ route('schemes.index') }}">Change scheme</a>
+        <form method="post" action="{{ route('account.selection.clear') }}">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Remove selection</button>
+        </form>
+    </div>
+</article>

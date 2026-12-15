@@ -1,0 +1,8 @@
+.customer-typography {
+    --customer-font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.customer-typography,
+.customer-typography :where(:not(.fi, .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands)) {
+    font-family: var(--customer-font) !important;
+}

@@ -1,0 +1,26 @@
+html:has(#customer-access[open]) {overflow:hidden}
+#customer-access:not([open]),#customer-access [hidden] {display:none!important}
+#customer-access {position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:24px;width:min(94vw,460px);max-width:none;max-height:92dvh;overflow:auto;background:#fffdf9;color:#381c23;box-shadow:0 30px 90px #19041055;font:15px/1.5 system-ui,sans-serif;text-align:left}
+#customer-access::backdrop {background:#1c0915a8;backdrop-filter:blur(5px)}
+#customer-access * {box-sizing:border-box}
+#customer-access .access-banner {background:linear-gradient(90deg,#410f27 5%,#51182acc 45%,#42122222),url('../gopinath-alankar/brand-bridal-mobile.webp') center 48%/cover;height:125px;display:flex;align-items:flex-end;padding:24px 8%;color:#ffe6af;font:17px Georgia,serif;letter-spacing:.09em;text-transform:uppercase}
+#customer-access button {cursor:pointer;font:600 14px system-ui;color:#6d1733;border:0;padding:0;background:transparent}
+#customer-access button[data-close] {position:absolute;right:15px;top:15px;width:36px;height:36px;border-radius:50%;font-size:24px;background:#fffcf6}
+#customer-access .access-body {padding:26px 8% 32px}
+#customer-access h2 {font:400 35px/1.15 Georgia,serif;letter-spacing:-.025em;color:#421429;margin:0}
+#customer-access p {font:15px/1.55 system-ui;color:#70595a;margin:10px 0 22px}
+#customer-access #access-error {background:#ffedea;color:#952541;padding:10px;border-radius:8px;margin-bottom:0}
+#customer-access label {font:600 14px system-ui;display:block;margin:0 0 10px}
+#customer-access .number-entry {display:flex;align-items:center;border:1px solid #dccdc4;border-radius:12px;padding:0 15px;gap:14px;background:white}
+#customer-access .number-entry span {border-right:1px solid #dccdc4;padding-right:14px;font-weight:600}
+#customer-access input {font:17px system-ui;color:#381c23;background:transparent;padding:0;min-width:0;width:100%;height:54px;letter-spacing:.05em;outline:none;border:none}
+#customer-access .code-digits {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,2vw,10px)}
+#customer-access .code-digits input {font:600 23px system-ui;text-align:center;border:1px solid #dccdc4;border-radius:10px;background:white}
+#customer-access .code-digits input:valid {background:#fff5e5}
+#customer-access .number-entry:focus-within,#customer-access .code-digits input:focus {border-color:#781c37;box-shadow:0 0 0 3px #781c371c}
+#customer-access button[type=submit] {display:flex;width:100%;align-items:center;justify-content:space-between;margin:20px 0 12px;padding:16px 18px;border-radius:12px;background:#671932;color:white;font-size:15px}
+#customer-access button[type=submit]:hover {background:#441425}
+#customer-access button:disabled {opacity:.6;cursor:wait}
+#customer-access small {display:block;text-align:center;font:13px/1.5 system-ui;color:#70595a}
+#customer-access .code-tools {display:flex;justify-content:space-between;gap:12px;padding:8px 0 14px}
+@media(max-height:600px){#customer-access .access-banner {height:65px;padding-bottom:18px}#customer-access .access-body {padding-block:16px}}

@@ -1,0 +1,32 @@
+.customer-menu {position:relative;z-index:10}
+.customer-menu summary {list-style:none;display:flex;align-items:center;gap:6px;padding:9px 12px;cursor:pointer;border-radius:30px;border:1px solid #ead9d2;background:#fff9f5;color:#671932}
+.customer-menu summary::-webkit-details-marker {display:none}
+.customer-menu svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.customer-menu summary svg:last-child {width:15px;height:15px}
+.customer-menu[open] summary {background:#671932;color:white}
+.customer-menu[open] summary svg:last-child {transform:rotate(180deg)}
+.customer-options {position:absolute;right:0;top:calc(100% + 10px);width:min(236px,88vw);padding:8px;box-sizing:border-box;border:1px solid #eadbd1;border-radius:16px;background:white;box-shadow:0 16px 44px #42232a24;font:14px system-ui}
+.customer-options strong {display:block;padding:12px 14px;overflow-wrap:anywhere;border-bottom:1px solid #eee1d8;margin-bottom:5px}
+.customer-options a,.customer-options button {display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border-radius:9px;padding:12px 14px;text-decoration:none;font-weight:500;color:#671932}
+.customer-options button svg {width:17px;height:17px}
+.customer-options :is(a,button):hover {background:#fbf0ee}
+body {margin:0;background:#f8f3eb;font-family:system-ui,sans-serif;color:#42232a}
+.mobile-header {background:white;display:flex;justify-content:space-between;padding:21px 5%;align-items:center;gap:16px;font-size:14px}
+.mobile-header>a:first-child {font:18px Georgia,serif;letter-spacing:.12em;text-decoration:none}
+button {background:transparent;color:inherit;border:none;cursor:pointer;font:inherit}
+a {color:#711937}
+.ga-details h1,.ga-panel strong {font-family:Georgia,serif;margin:0}
+.ga-details .alert {color:#882334;background:#fff0ec;padding:12px;border-radius:8px}
+.progress {display:flex;gap:10px;list-style:none;padding:0;margin:0 0 32px;font-size:13px}
+.progress li {flex:1;border-top:3px solid #ede5da;padding-top:10px}
+.progress .done {border-color:#aa7935;color:#6a1626;font-weight:600}
+.ga-details input[type=checkbox] {width:auto;display:inline;margin:0 5px 0 0;accent-color:#651931}
+.ga-details .consent {font-weight:400}
+.ga-details form {grid-template-columns:minmax(0,1fr)}
+.card-upload {border:1px dashed #bc9a70;border-radius:12px;padding:14px;background:#fffaf2}
+.card-upload img:not([hidden]) {display:block;max-width:100%;max-height:200px;margin:12px auto 0;border-radius:6px}
+.card-upload output:not(:empty) {display:block;margin-top:8px}
+.resend {margin:15px 0;text-align:left;padding:0}
+button:disabled {opacity:.65;cursor:wait}
+.ga-details output {font-size:13px}
+.ga-details output:empty {display:none}

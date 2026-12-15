@@ -1,0 +1,44 @@
+.savings {width:min(1100px,92%);margin:0 auto 70px;font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.savings nav {display:flex;gap:clamp(16px,3vw,36px);overflow-x:auto;border-bottom:1px solid #decfc1;margin-bottom:32px}
+.savings nav a {padding:19px 0;text-decoration:none;font-size:14px;white-space:nowrap;color:#715956}
+.savings nav a[aria-current],.savings nav a:hover {color:#711937;box-shadow:inset 0 -3px #711937}
+.savings :is(h1,h2,h3) {font:400 clamp(30px,4vw,46px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:6px 0}
+.savings h2 {font-size:clamp(26px,3vw,34px)}
+.savings h3 {font-size:25px}
+.savings small {font:650 11px/1.5 system-ui;text-transform:uppercase;color:#88582d;letter-spacing:.13em}
+.savings a {text-underline-offset:4px;font-weight:600}
+.savings .action,.dashboard-link {display:inline-block;color:white;background:#681a35;text-decoration:none;border-radius:10px;padding:13px 19px;font:600 14px system-ui;cursor:pointer}
+.savings .action:hover {background:#491127}
+.account-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.badge {font-size:13px;padding:7px 14px;border-radius:40px;background:#fbebd0;color:#79470f;text-decoration:none}
+.badge.good,.savings .notice {color:#235443;background:#e5f1e9}
+.savings .notice {padding:16px 20px;border-radius:12px}
+.notice a {margin-left:6px}
+.savings .overview {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:34px 0;border-radius:22px;color:#fff;background:radial-gradient(circle at 96% -40%,#aa6748,transparent 46%),linear-gradient(110deg,#431028,#791e38);box-shadow:0 12px 28px #47122214;margin:18px 0 32px}
+.overview>div {display:grid;gap:6px;align-content:start;padding:0 clamp(18px,3vw,40px)}
+.overview>div+div {border-left:1px solid #ffffff35}
+.overview strong {font:normal clamp(25px,3vw,36px)/1.35 Georgia,serif;font-variant-numeric:lining-nums}
+.savings .overview small {color:#f9d497}
+.overview a,.overview span {color:#fff3e1;font-size:13px}
+.savings .plan {background:white;border:1px solid #ebdfd3;border-radius:18px;padding:clamp(18px,3vw,32px);margin-bottom:18px}
+.plan .account-heading:first-child {margin-top:0}
+.plan p,.savings>p:not(.notice) {color:#715f5a}
+.plan-facts,.available {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0}
+.plan-facts {background:#faf6f0;padding:18px;border-radius:12px;font-size:13px;color:#765c55}
+.plan-facts b {display:block;color:#42232a;font-size:16px}
+.plan progress {display:block;width:100%;height:13px;margin-top:8px;accent-color:#a46d2f}
+.plan summary {cursor:pointer;padding:14px 0 0;color:#711937;font-weight:600}
+.calendar-row {display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:10px;border-top:1px solid #eee5dc;padding:14px 0;font-size:14px}
+.calendar-row :last-child {text-align:right}
+@media(max-width:700px){
+.savings .overview {grid-template-columns:1fr 1fr;padding:20px 0;row-gap:18px}
+.overview>div:first-child {grid-column:1/-1;padding-bottom:16px;border-bottom:1px solid #ffffff35}
+.overview>div:nth-child(2) {border-left:none}
+.overview>div {padding:0 14px}
+.overview strong {font-size:23px}
+.overview>div:first-child strong {font-size:32px}
+.calendar-row {grid-template-columns:1.5fr 1fr}
+.calendar-row :nth-child(even) {text-align:right}
+.savings .action {padding:12px 14px}
+.savings nav {margin-bottom:16px}
+}

@@ -1,0 +1,31 @@
+.ga-access {background:#f8f3eb;padding:clamp(20px,5vw,72px) 4%;color:#42232a;font:15px/1.5 "DM Sans",sans-serif}
+.ga-panel {display:grid;grid-template-columns:40% 60%;max-width:960px;margin:auto;background:white;border-radius:22px;overflow:hidden;box-shadow:0 18px 65px #48231115}
+.ga-panel.ga-wide {max-width:1140px;grid-template-columns:34% 66%}
+.ga-panel aside {background:linear-gradient(transparent 30%,#270c15ed),url('../gopinath-alankar/brand-bridal-mobile.webp') center/cover #4c1724;color:white;display:flex;flex-direction:column;justify-content:end;padding:10%}
+.ga-panel aside span {letter-spacing:.22em;font-size:11px;color:#f7d59b;margin-bottom:16px}
+.ga-panel strong,.ga-panel h1 {font:500 clamp(32px,3vw,44px)/1.1 "Cormorant Garamond",serif}
+.ga-details {padding:clamp(24px,4vw,60px);min-width:0}
+.ga-details nav {display:flex;margin-bottom:30px}
+.ga-details nav a {flex:1;text-align:center;border-bottom:2px solid #eee6df;padding:10px 0;color:#796c67;font-size:14px}
+.ga-details nav a[aria-current] {border-color:#a57a37;color:#691b32;font-weight:bold}
+.ga-details p {color:#746562;margin:10px 0 24px}
+.ga-details form {display:grid;gap:16px}
+.ga-wide form {grid-template-columns:repeat(2,minmax(0,1fr))}
+.ga-full {grid-column:1/-1}
+.ga-details label {font-size:13px;font-weight:600;min-width:0}
+.ga-details label[hidden] {display:none}
+.ga-details :is(input,textarea,select) {display:block;width:100%;border:1px solid #dacfc5;border-radius:9px;padding:11px;margin-top:6px;background:#fffdfa;font:400 16px/1.4 "DM Sans",sans-serif;box-sizing:border-box}
+.ga-details :focus-visible {outline:2px solid #a57a37;outline-offset:2px}
+.ga-details label span {position:relative;display:block}
+.ga-details span input {padding-right:62px}
+.ga-details button {cursor:pointer}
+.ga-details span button {position:absolute;right:0;top:0;height:100%;padding:0 12px;color:#771e38}
+.ga-details button[type=submit] {background:#651931;color:white;border-radius:10px;padding:15px;margin-top:6px;font-weight:600}
+.ga-details button[type=submit]:hover {background:#461124}
+@media(max-width:850px){
+.ga-panel,.ga-panel.ga-wide {display:block}
+.ga-panel aside {padding:24px;background-position:center 35%}
+.ga-panel aside strong {display:none}
+.ga-panel aside span {margin:0;text-shadow:0 1px 4px black}
+}
+@media(max-width:580px){.ga-wide form {grid-template-columns:minmax(0,1fr)}}

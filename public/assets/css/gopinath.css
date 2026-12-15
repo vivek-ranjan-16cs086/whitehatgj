@@ -1,0 +1,97 @@
+.shop-home .shop-topbar,
+.shop-home .shop-footer {
+    background: #172c22;
+}
+
+.shop-home .shop-brand strong {
+    letter-spacing: .11em;
+}
+
+.shop-home .shop-section-head h2 {
+    color: #23382b;
+}
+
+.shop-home .app-promo {
+    background: #20372b;
+}
+
+.shop-home .shop-category-section {
+    background: #f1f2e9;
+}
+
+.shop-home .hero-fallback {
+    background: linear-gradient(90deg, rgba(11, 30, 22, .82), transparent 76%),
+        #172c22 url('../gopinath-hero.webp') center 42% / cover no-repeat;
+}
+
+.shop-home .savings-photo {
+    background: #69513a url('../gopinath-savings.webp') center / cover no-repeat;
+}
+
+.shop-home .showroom-photo {
+    background: #69513a url('../gopinath-showroom.webp') center / cover no-repeat;
+}
+
+.curated-collections {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    background: #e7ebdf;
+    padding: 0;
+    margin-block: clamp(32px, 6vw, 88px);
+}
+
+.curated-collections img {
+    display: block;
+    width: 100%;
+    height: clamp(280px, 34vw, 500px);
+    object-fit: cover;
+}
+
+.curated-collections > div {
+    padding: clamp(24px, 5vw, 68px);
+    color: #23382b;
+}
+
+.curated-collections h2 {
+    margin: 0 0 16px;
+    font: 500 clamp(32px, 4vw, 62px)/1.08 "Playfair Display", Georgia, serif;
+}
+
+.curated-collections .shop-button {
+    margin-top: 12px;
+    background: #23382b;
+    color: #fff;
+}
+
+.shop-header .store-account-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 11px;
+}
+
+.store-account-actions .plain-button {
+    font: inherit;
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .shop-header .store-account-actions {
+        grid-column: 1 / -1;
+    }
+
+    .shop-home .hero-fallback {
+        background-image: linear-gradient(90deg, rgba(11, 30, 22, .87), rgba(11, 30, 22, .32)), url('../gopinath-hero.webp');
+        background-position: 63% center;
+    }
+
+    .curated-collections {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .curated-collections img {
+        height: 250px;
+    }
+}
