@@ -32,7 +32,9 @@ class MobileOtp
         $phone = $this->phone($request);
         $this->lookup($phone);
         $url = config('mobile.endpoint');
-        $demo = app()->environment('local', 'testing') && !$url;
+        // Tests must never depend on CI or developer-machine SMS settings.
+        // Local keeps the existing fallback, while production always uses SMS.
+        $demo = app()->environment('testing') || (app()->environment('local') && !$url);
         if (!$demo && (!str_starts_with((string) $url, 'https://') || !config('mobile.token'))) {
             throw ValidationException::withMessages(['phone' => 'SMS delivery is not configured. Please contact the store.']);
         }
@@ -67,7 +69,7 @@ class MobileOtp
         return Cache::lock($key.':lock', 10)->block(3, function () use ($key, $phone, $code) {
             $challenge = Cache::pull($key);
             $ttl = ($challenge['expires'] ?? 0) - now()->timestamp;
-            if ($ttl <= 0 || ($challenge['demo'] && (!app()->environment('local', 'testing') || config('mobile.endpoint')))
+            if ($ttl <= 0 || ($challenge['demo'] && !app()->environment('local', 'testing'))
                 || !hash_equals($challenge['digest'], hash_hmac('sha256', $code, config('app.key')))) {
                 if ($ttl > 0 && --$challenge['attempts'] > 0) {
                     Cache::put($key, $challenge, $ttl);
