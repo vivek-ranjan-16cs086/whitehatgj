@@ -53,6 +53,9 @@ jobs:
           local-dir: ./
           server-dir: /
           exclude: |
+            .git/**
+            .git*
+            **/.git/**
             **/.git*
             **/.github/**
             **/.env
