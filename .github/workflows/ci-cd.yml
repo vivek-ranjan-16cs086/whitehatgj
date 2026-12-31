@@ -48,10 +48,12 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          # Hostinger's FTP service uses the regular FTP endpoint on port 21.
+          # FTPS was resetting the passive data socket during directory creation.
+          protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /
+          server-dir: /public_html/
           exclude: |
             .git/**
             .git*
