@@ -314,3 +314,24 @@
     .admin-nav-group :is(a, summary) { min-height: 40px; }
 }
 @media print { .payment-filters, .admin-section-links, .record-actions { display: none !important; } }
+
+.admin-kyc-button { position: relative; margin-left: auto; border: 0; background: transparent; color: var(--admin-ink); font-size: 21px; cursor: pointer; padding: 8px 12px; }
+.admin-kyc-button b { position: absolute; top: 0; right: 2px; min-width: 18px; padding: 2px 5px; border-radius: 99px; background: #9d2938; color: #fff; font-size: 11px; line-height: 14px; }
+.admin-kyc-popup { width: min(940px, calc(100% - 28px)); max-height: 90vh; padding: 0; border: 0; border-radius: 16px; box-shadow: 0 20px 70px #0005; color: var(--admin-ink); }
+.admin-kyc-popup::backdrop { background: #1118; }
+.admin-kyc-popup-head { display: flex; justify-content: space-between; gap: 20px; padding: 22px 26px; border-bottom: 1px solid #e5ded5; }
+.admin-kyc-popup-head h2 { margin: 0; }
+.admin-kyc-popup-head p { margin: 5px 0 0; color: #6c665f; }
+.admin-kyc-popup-head > button { border: 0; background: none; font-size: 28px; cursor: pointer; }
+.admin-kyc-popup-list { display: grid; gap: 16px; padding: 20px; overflow: auto; }
+.admin-kyc-request { display: grid; gap: 14px; padding: 18px; border: 1px solid #e5ded5; border-radius: 12px; }
+.admin-kyc-request h3 { margin: 0 0 5px; }
+.admin-kyc-request p { margin: 4px 0; }
+.admin-kyc-images { display: flex; gap: 12px; flex-wrap: wrap; }
+.admin-kyc-images a { display: grid; gap: 5px; color: inherit; text-decoration: none; font-size: 12px; }
+.admin-kyc-images img { width: 180px; height: 120px; object-fit: contain; border: 1px solid #ddd; border-radius: 8px; background: #f7f5f2; }
+.admin-kyc-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.admin-kyc-actions textarea { min-width: 220px; min-height: 42px; padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+.admin-kyc-actions button { padding: 10px 14px; border: 0; border-radius: 7px; background: #175139; color: #fff; cursor: pointer; }
+.admin-kyc-actions button[value="rejected"] { background: #7f2633; }
+.admin-kyc-empty { padding: 25px; text-align: center; }

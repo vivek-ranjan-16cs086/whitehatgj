@@ -22,6 +22,9 @@
         @php
             $adminUser = auth('admin')->user();
             $hasPhoto = Storage::disk('local')->exists($adminUser->adminPhotoPath());
+            $pendingKyc = $adminUser->role === 'admin'
+                ? \App\Models\User::where('role', 'customer')->where('kyc_status', 'pending')->oldest('kyc_submitted_at')->get()
+                : collect();
         @endphp
         <a class="admin-skip" href="#admin-main">Skip to content</a>
         <div class="admin-shell">
@@ -59,7 +62,6 @@
                     @foreach([
                         'General' => ['admin.dashboard' => 'Dashboard', 'catalogue' => 'Catalogue', 'homepage' => 'Homepage', 'store' => 'Store', 'admin.offers' => 'Offers'],
                         'Operations' => ['admin.customers' => 'Customers',
-                            ...(config('mobile.enabled') && $adminUser->role === 'admin' ? ['admin.kyc' => 'KYC reviews'] : []),
                             'admin.schemes' => 'Savings plans', 'admin.enrolments' => 'Enrollments', 'admin.installments' => 'Installments', 'admin.payments' => 'Payments', 'admin.enquiries' => 'Enquiries', 'admin.exchanges' => 'Gold & silver exchanges'],
                     ] as $group => $links)
                         <div class="admin-nav-group">
@@ -93,6 +95,12 @@
                 <header class="admin-topbar">
                     <button class="admin-menu-button" aria-label="Toggle navigation" aria-expanded="true" aria-controls="sidebar">&#9776;</button>
                     <a href="{{ route('home') }}" title="View storefront"><img src="{{ asset('assets/gopinath-alankar/brand-monogram.png') }}" width="34" alt="">Gopinath Alankar</a>
+                    @if($adminUser->role === 'admin' && config('mobile.enabled'))
+                        <button class="admin-kyc-button" type="button" onclick="document.getElementById('kyc-popup').showModal()" aria-label="Open KYC requests">
+                            <span aria-hidden="true">&#128274;</span>
+                            @if($pendingKyc->isNotEmpty())<b>{{ $pendingKyc->count() }}</b>@endif
+                        </button>
+                    @endif
                     <details class="account">
                         <summary>@include('admin.avatar')<span>{{ $adminUser->name }}</span> &#9662;</summary>
                         <div>
@@ -123,6 +131,9 @@
                 </main>
             </div>
         </div>
+        @if($adminUser->role === 'admin' && config('mobile.enabled'))
+            @include('admin.kyc-popup', ['customers' => $pendingKyc])
+        @endif
         <script>
             const menu = document.querySelector('.admin-menu-button');
             const mobile = matchMedia('(max-width: 800px)');
