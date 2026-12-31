@@ -73,6 +73,7 @@ Route::post('/enquiries', [StorefrontController::class, 'enquire'])->name('enqui
 Route::post('/newsletter/subscribe', [StorefrontController::class, 'subscribe'])->name('newsletter.subscribe');
 
 Route::view('/api/documentation', 'swagger')->name('swagger');
+Route::post('/webhooks/razorpay', \App\Http\Controllers\RazorpayWebhookController::class)->name('webhooks.razorpay');
 
 if (config('mobile.enabled')) {
     require __DIR__.'/mobile.php';

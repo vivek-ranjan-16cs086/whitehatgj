@@ -1,6 +1,13 @@
-@extends('layouts.store')
+@extends('gopinath-alankar.layout')
 @section('title', 'Contact and store locator | Gopinath')
 @section('content')
 <div class="page-heading"><p class="eyebrow">WE'RE HERE TO HELP</p><h1>Come say <em>hello.</em></h1><p class="muted">Visit our showroom or send our team a message about jewellery, savings plans or exchanges.</p></div>
 <div class="detail-grid"><section class="panel"><h2>{{ $storeSettings['brand_name'] ?? 'Gopinath Alankar' }}</h2>@if(!empty($storeSettings['store_address']))<p>{{ $storeSettings['store_address'] }}</p><a class="button button-dark" href="https://maps.google.com/?q={{ urlencode($storeSettings['store_address']) }}" target="_blank" rel="noreferrer">Find directions <span>↗</span></a>@else<p>Store address is being updated. Please contact us for directions.</p>@endif @if(!empty($storeSettings['store_hours']))<p>Opening hours: {{ $storeSettings['store_hours'] }}</p>@endif @if(!empty($storeSettings['store_phone']))<p>Phone: <a href="tel:{{ $storeSettings['store_phone'] }}">{{ $storeSettings['store_phone'] }}</a></p>@endif @if(!empty($storeSettings['store_whatsapp']))<p><a href="https://wa.me/{{ preg_replace('/\D/','',$storeSettings['store_whatsapp']) }}">Chat on WhatsApp</a></p>@endif @if(!empty($storeSettings['store_email']))<p>Email: <a href="mailto:{{ $storeSettings['store_email'] }}">{{ $storeSettings['store_email'] }}</a></p>@endif</section><section class="panel"><h2>Send an enquiry</h2><form method="post" action="{{ route('enquiries.submit') }}" class="form-stack">@csrf<label>Name<input name="name" required value="{{ old('name',auth()->user()?->name) }}"></label><label>Mobile number<input name="phone" required value="{{ old('phone',auth()->user()?->phone) }}"></label><label>Email<input name="email" type="email" value="{{ old('email',auth()->user()?->email) }}"></label><label>Message<textarea name="message" rows="4" required>{{ old('message', request()->filled('design') ? 'I would like to enquire about design '.request()->string('design')->limit(100)->value().'.' : '') }}</textarea></label><button class="button button-dark">Send message <span>↗</span></button></form></section></div>
 @endsection
+@push('head')
+<link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/platform.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/storefront.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/inner-storefront.css') }}">
+<style>.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1180px;margin:auto;padding:0 20px 80px}.detail-grid .panel{padding:clamp(24px,4vw,42px);border:1px solid #e8e2d9;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(58,42,27,.07)}@media(max-width:720px){.detail-grid{grid-template-columns:1fr}}</style>
+@endpush

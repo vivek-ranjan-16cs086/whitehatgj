@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
 <script>
 SwaggerUIBundle({
-    url: @json(url('/openapi.json')),
+    url: @json(url('/openapi.json')), 
     dom_id: '#swagger-ui',
     validatorUrl: null,
     deepLinking: true,

@@ -22,6 +22,18 @@
 @include('layouts.customer-typography')
 <link rel="icon" type="image/png" href="{{ asset('assets/gopinath-alankar/brand-monogram.png') }}">
 <style>
+    html[data-theme="dark"] { color-scheme: dark; --ink:#f6f0e8; --muted:#c5b9aa; --cream:#191614; --paper:#211d1a; --line:#493f37; }
+    html[data-theme="dark"] body, html[data-theme="dark"] .bg-white { background:var(--cream)!important; color:var(--ink)!important; }
+    html[data-theme="dark"] header, html[data-theme="dark"] nav, html[data-theme="dark"] .bg-gray-50 { background:var(--paper)!important; color:#fff!important; }
+    html[data-theme="dark"] header a, html[data-theme="dark"] header button, html[data-theme="dark"] header span, html[data-theme="dark"] header small, html[data-theme="dark"] header i, html[data-theme="dark"] nav a, html[data-theme="dark"] nav button { color:#fff!important; }
+    html[data-theme="dark"] header input::placeholder { color:#d8d0c8!important; }
+    html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background:#2a2521!important;color:var(--ink)!important;border-color:var(--line)!important; }
+    .site-preferences { position:relative; z-index:50; display:flex; justify-content:flex-end; gap:6px; align-items:center; min-height:42px; padding:5px 16px; border-bottom:1px solid #d8cbb9; background:#fffdfa; }
+    .site-preferences select,.site-preferences button { border:0; background:transparent; color:#3d342b; font:12px Arial,sans-serif; cursor:pointer; padding:4px 7px; }
+    html[data-theme="dark"] .site-preferences { background:rgba(35,30,27,.95);border-color:#655548; } html[data-theme="dark"] .site-preferences select,html[data-theme="dark"] .site-preferences button { color:#f6f0e8; }
+    .goog-te-banner-frame.skiptranslate { display:none!important; } body { top:0!important; } .goog-logo-link,.goog-te-gadget span { display:none!important; } .goog-te-gadget { font-size:0!important; }
+</style>
+<style>
         .customer-story iframe {
             width: 100%;
             height: 100%;
@@ -100,6 +112,14 @@
     <script src="{{ asset('assets/gopinath-alankar/home.js') }}" defer></script>
 </head>
 <body class="personal-storefront customer-typography">
+    <div class="site-preferences" aria-label="Site preferences">
+        <label for="site-language" class="sr-only">Language</label>
+        <select id="site-language" aria-label="Language">
+            <option value="en">English</option><option value="hi">हिन्दी</option><option value="or">ଓଡ଼ିଆ</option>
+        </select>
+        <button type="button" id="theme-toggle" aria-label="Switch to dark theme">☾</button>
+        <div id="google_translate_element" hidden></div>
+    </div>
     @include('gopinath-alankar.header')
     @if ($errors->any() || session('error'))
         <p class="bg-amber-50 px-4 py-2 text-center text-sm text-stone-900" role="alert">{{ $errors->first() ?: session('error') }}</p>
@@ -117,9 +137,28 @@
     @endif
     @endif
     @include('gopinath-alankar.footer')
+    <div class="border-t border-stone-200 bg-[#FAF8F5] py-4 text-center text-xs text-stone-500">
+        Designed and developed by
+        <a href="https://www.bnspire.in/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#7A141A] hover:underline">Bnspire</a> Technologies
+    </div>
     @if(config('mobile.enabled') && auth('web')->guest())
         @include('account.mobile')
     @endif
     @stack('scripts')
+    <script>
+        (function () {
+            const root = document.documentElement, savedTheme = localStorage.getItem('site-theme') || 'light';
+            const themeButton = document.getElementById('theme-toggle');
+            const language = document.getElementById('site-language');
+            root.dataset.theme = savedTheme;
+            themeButton.textContent = savedTheme === 'dark' ? '☀' : '☾';
+            themeButton.setAttribute('aria-label', savedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+            themeButton.onclick = () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; localStorage.setItem('site-theme', next); themeButton.textContent = next === 'dark' ? '☀' : '☾'; themeButton.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
+            language.onchange = () => { const select = document.querySelector('.goog-te-combo'); if (select) { select.value = language.value; select.dispatchEvent(new Event('change')); } localStorage.setItem('site-language', language.value); };
+            const savedLanguage = localStorage.getItem('site-language'); if (savedLanguage) language.value = savedLanguage;
+            window.googleTranslateElementInit = function () { new google.translate.TranslateElement({pageLanguage:'en', includedLanguages:'en,hi,or', autoDisplay:false}, 'google_translate_element'); };
+        })();
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 </body>
 </html>
