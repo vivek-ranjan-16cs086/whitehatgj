@@ -146,7 +146,7 @@
     </div>
 
     <div class="pt-6 mt-6 text-center border-t border-stone-200 text-sm text-stone-600">
-        Designed and developed by <span class="text-[#A57F3E]">Bnspire Technologies</span>
+        Designed and developed by <span class="text-[#A57F3E]">Bnspires Technologies</span>
     </div>
 
     
