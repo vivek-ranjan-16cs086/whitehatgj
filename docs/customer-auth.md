@@ -2,7 +2,7 @@
 
 Choose Account in the storefront header to open the mobile OTP dialog. Successful verification opens /account for new and returning customers. The dashboard links to basic details and KYC. Open /api/documentation for Swagger. Admin and staff accounts use /admin/login and cannot use the customer endpoints.
 
-## Local development  
+## Local development   
 
 In local and testing environments with no OTP_SMS_URL, request a code and enter 444444. No SMS is sent. Use only synthetic customers and masked test images. Anyone who knows the fixed code and a customer mobile number can access that account. Keep this environment private.
 
