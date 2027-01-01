@@ -47,7 +47,9 @@
             button.className = 'mini-button' + (method === 'DELETE' ? ' danger-button' : '');
             button.title = label;
             button.setAttribute('aria-label', label);
+            button.textContent = ({ Edit: '✎', Delete: '×', Block: '⊘', Reactivate: '↻', KYC: '◈', Receipt: '▣' })[label] || '•';
             button.textContent = label === 'Edit' ? '✎' : label === 'Delete' ? '×' : label;
+            button.textContent = ({ Edit: '✎', Delete: '×', Block: '⊘', Reactivate: '↻', KYC: '◈', Receipt: '▣' })[label] || '•';
             form.append(button);
             group.append(form);
         }
