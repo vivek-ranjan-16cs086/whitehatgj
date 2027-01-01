@@ -154,12 +154,12 @@
 </footer>
         <!-- Sleek Luxury Floating WhatsApp Action Button (Desktop Only; Mobile uses persistent bottom bar) -->
 <div class="hidden lg:block fixed bottom-6 right-6 z-30 group" id="floating-whatsapp-wrapper">
-    <a href="{{ route('gopinath-alankar.contact') }}" target="_blank"
+    <a href="https://wa.me/{{ preg_replace('/\D/', '', $settings['store_whatsapp'] ?? $storeSettings['store_whatsapp'] ?? '') }}?text={{ rawurlencode('Hello Gopinath Alankar, I would like to know more about your jewellery and savings plans.') }}" target="_blank"
         rel="noopener noreferrer" aria-label="Contact our jewellery team"
         class="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-[0_8px_25px_rgba(16,185,129,0.35)] hover:shadow-[0_12px_30px_rgba(16,185,129,0.45)] hover:scale-105 active:scale-95 transition-all duration-300">
 
         <!-- WhatsApp Icon -->
-        <i class="flex fi fi-rr-comment text-2xl sm:text-3xl leading-none"></i>
+        <i class="flex fi fi-brands-whatsapp text-2xl sm:text-3xl leading-none"></i>
 
         <!-- Ping Indicator -->
         <span class="absolute top-0 right-0 -mt-1 -mr-1 flex h-3 w-3">
