@@ -1,4 +1,4 @@
-<footer class="bg-[#FAF8F5] text-stone-700 py-14 px-4 md:px-10 font-sans text-sm relative">
+<footer class="site-footer bg-[#FAF8F5] text-stone-700 py-14 px-4 md:px-10 font-sans text-sm relative">
     <!-- Top Brand & Trust Ribbon -->
     <div class="max-w-7xl mx-auto pb-10 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex flex-col md:flex-row items-center gap-3 md:gap-4 text-center md:text-left">

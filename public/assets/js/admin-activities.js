@@ -16,6 +16,17 @@
         const group = document.createElement('div');
         group.className = 'record-actions';
         for (const [label, url, method = 'GET'] of actions) {
+            if (label === 'KYC' && url === '#kyc-popup') {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'mini-button kyc-action-button';
+                button.title = 'Review KYC';
+                button.setAttribute('aria-label', 'Review KYC');
+                button.textContent = '🛡';
+                button.onclick = () => document.getElementById('kyc-popup')?.showModal();
+                group.append(button);
+                continue;
+            }
             const form = document.createElement('form');
             form.action = url;
             form.method = method === 'GET' ? 'get' : 'post';

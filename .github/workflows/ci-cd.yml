@@ -49,7 +49,14 @@ jobs:
           extensions: mbstring, xml, ctype, json, bcmath, gd, fileinfo, zip, pcntl
           coverage: none
           tools: composer:v2
+      - name: Restore Composer production dependencies
+        id: composer-cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-production-${{ runner.os }}-${{ hashFiles('composer.lock') }}
       - name: Install production dependencies
+        if: steps.composer-cache.outputs.cache-hit != 'true'
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

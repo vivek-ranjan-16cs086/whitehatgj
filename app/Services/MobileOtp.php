@@ -32,9 +32,9 @@ class MobileOtp
         $phone = $this->phone($request);
         $this->lookup($phone);
         $url = config('mobile.endpoint');
-        // Tests must never depend on CI or developer-machine SMS settings.
-        // Local keeps the existing fallback, while production always uses SMS.
-        $demo = app()->environment('testing') || (app()->environment('local') && !$url);
+        // Local and test environments use the deterministic demo OTP and never
+        // depend on a developer/CI SMS configuration. Production always uses SMS.
+        $demo = app()->environment('local', 'testing');
         if (!$demo && (!str_starts_with((string) $url, 'https://') || !config('mobile.token'))) {
             throw ValidationException::withMessages(['phone' => 'SMS delivery is not configured. Please contact the store.']);
         }

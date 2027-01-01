@@ -22,7 +22,7 @@ Route::get('{selection}/design/{product:slug}', [GopinathAlankarCatalogueControl
     ->where('selection', $cataloguePath)->name('gopinath-alankar.product');
 Route::get('{selection}', GopinathAlankarCatalogueController::class)
     ->where('selection', $cataloguePath)->name('gopinath-alankar.catalogue');
-Route::prefix('gopinath-alankar')->name('gopinath-alankar.')->group(function () use ($cataloguePath) {
+Route::name('gopinath-alankar.')->group(function () use ($cataloguePath) {
     foreach (['5-star-promises', 'jewellery-care', 'diamond-guide', 'faq'] as $page) {
         Route::view($page, "gopinath-alankar.$page")->name($page);
     }
@@ -65,8 +65,6 @@ Route::prefix('exchange')->controller(StorefrontController::class)->group(functi
 Route::get('/offers', [StorefrontController::class, 'offers'])->name('offers.index');
 Route::get('/stores', [StorefrontController::class, 'stores'])->name('stores.index');
 Route::view('/custom-design', 'store.custom-design')->name('custom-design');
-Route::view('/about', 'store.info', ['page' => 'about'])->name('about');
-Route::view('/contact', 'store.contact')->name('contact');
 Route::view('/terms', 'store.info', ['page' => 'terms'])->name('terms');
 Route::view('/privacy', 'store.info', ['page' => 'privacy'])->name('privacy');
 Route::post('/enquiries', [StorefrontController::class, 'enquire'])->name('enquiries.submit');

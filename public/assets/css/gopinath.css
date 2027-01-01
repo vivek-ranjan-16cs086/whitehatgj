@@ -3,6 +3,12 @@
     background: #172c22;
 }
 
+/* Keep the shared home-page footer styling on every storefront page. */
+.site-footer {
+    background: #FAF8F5 !important;
+    color: #44403c !important;
+}
+
 .shop-home .shop-brand strong {
     letter-spacing: .11em;
 }

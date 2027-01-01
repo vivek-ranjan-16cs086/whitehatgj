@@ -1,4 +1,4 @@
-@extends('gopinath-alankar.layout')
+@extends('layouts.store')
 @section('title', 'Contact and store locator | Gopinath')
 @section('content')
 <div class="page-heading"><p class="eyebrow">WE'RE HERE TO HELP</p><h1>Come say <em>hello.</em></h1><p class="muted">Visit our showroom or send our team a message about jewellery, savings plans or exchanges.</p></div>

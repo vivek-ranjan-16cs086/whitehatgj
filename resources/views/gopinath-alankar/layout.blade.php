@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="{{ asset('assets/gopinath-alankar/personal-brand.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/gopinath-alankar/catalogue.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/gopinath-alankar/scheme.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/gopinath.css') }}">
 @include('layouts.customer-typography')
 <link rel="icon" type="image/png" href="{{ asset('assets/gopinath-alankar/brand-monogram.png') }}">
 <style>
@@ -137,10 +138,6 @@
     @endif
     @endif
     @include('gopinath-alankar.footer')
-    <div class="border-t border-stone-200 bg-[#FAF8F5] py-4 text-center text-xs text-stone-500">
-        Designed and developed by
-        <a href="https://www.bnspire.in/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#7A141A] hover:underline">Bnspire</a> Technologies
-    </div>
     @if(config('mobile.enabled') && auth('web')->guest())
         @include('account.mobile')
     @endif
