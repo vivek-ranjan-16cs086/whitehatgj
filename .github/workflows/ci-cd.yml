@@ -53,7 +53,8 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /public_html/
+          # The Hostinger FTP account is already rooted at public_html.
+          server-dir: /
           exclude: |
             .git/**
             .git*
