@@ -97,7 +97,7 @@
                     <button class="admin-menu-button" aria-label="Toggle navigation" aria-expanded="true" aria-controls="sidebar">&#9776;</button>
                     <a href="{{ route('home') }}" title="View storefront"><img src="{{ asset('assets/gopinath-alankar/brand-monogram.png') }}" width="34" alt="">Gopinath Alankar</a>
                     @if($adminUser->role === 'admin' && config('mobile.enabled'))
-                        <button class="admin-kyc-button" type="button" onclick="document.getElementById('kyc-popup').showModal()" aria-label="Open KYC requests">
+                        <button class="admin-kyc-button" type="button" onclick="openKycRequests()" aria-label="Open KYC requests">
                             <span aria-hidden="true">&#128274;</span>
                             @if($pendingKyc->isNotEmpty())<b>{{ $pendingKyc->count() }}</b>@endif
                         </button>
@@ -136,6 +136,31 @@
             @include('admin.kyc-popup', ['customers' => $pendingKyc])
         @endif
         <script>
+            function openKycRequests() {
+                const cards = [...document.querySelectorAll('#kyc-popup .admin-kyc-request')];
+                if (typeof Swal === 'undefined') return;
+                if (!cards.length) {
+                    Swal.fire({ icon: 'info', title: 'KYC requests', text: 'No customer documents are waiting for review.', confirmButtonColor: '#2859a6' });
+                    return;
+                }
+                const wrapper = document.createElement('div');
+                wrapper.className = 'admin-kyc-swal-list';
+                cards.forEach(card => {
+                    const copy = card.cloneNode(true);
+                    copy.hidden = false;
+                    wrapper.append(copy);
+                });
+                Swal.fire({
+                    title: 'KYC verification requests',
+                    html: wrapper,
+                    width: 960,
+                    showConfirmButton: false,
+                    showCloseButton: true,
+                    focusConfirm: false,
+                    customClass: { popup: 'admin-kyc-swal', htmlContainer: 'admin-kyc-swal-content' },
+                    didOpen: popup => popup.querySelectorAll('form').forEach(form => form.addEventListener('submit', () => Swal.showLoading(), { once: true }))
+                });
+            }
             const menu = document.querySelector('.admin-menu-button');
             const mobile = matchMedia('(max-width: 800px)');
             function showSidebar(open) {

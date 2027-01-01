@@ -347,3 +347,9 @@
 .admin-kyc-swal { padding: 0 !important; text-align: left !important; }
 .admin-kyc-swal-content { margin: 0 !important; padding: 0 !important; }
 .admin-kyc-swal .admin-kyc-request { border: 0; box-shadow: none; }
+.admin-kyc-swal-list { display: grid; gap: 14px; max-height: 70vh; overflow: auto; text-align: left; padding: 2px 4px; }
+.admin-kyc-swal .admin-kyc-request { background: #fff; border: 1px solid #e4eaf3; border-radius: 14px; padding: 18px; box-shadow: 0 8px 24px #1d35570d; }
+.admin-kyc-swal .admin-kyc-request h3 { color: #19345f; font-size: 20px; }
+.admin-kyc-swal .admin-kyc-images img { width: 210px; height: 145px; border-radius: 10px; transition: transform .2s, box-shadow .2s; }
+.admin-kyc-swal .admin-kyc-images a:hover img { transform: translateY(-2px); box-shadow: 0 8px 18px #19345f22; }
+.admin-kyc-swal .admin-kyc-actions button { font-weight: 700; }

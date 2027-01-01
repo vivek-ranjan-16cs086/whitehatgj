@@ -22,7 +22,7 @@
             <form method="post" action="{{ route('schemes.enrol', $chosen) }}">
                 @csrf
                 <input type="hidden" name="monthly_amount" value="{{ $amount }}">
-                <button class="action" type="submit">Request enrolment →</button>
+                <button class="action" type="submit">{{ $customer->kyc_status === 'verified' ? 'Request enrolment →' : 'Request enrolment and pay' }}</button>
             </form>
         @endif
         <a href="{{ route('schemes.index') }}">Change scheme</a>
