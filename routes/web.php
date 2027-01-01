@@ -22,6 +22,15 @@ Route::get('{selection}/design/{product:slug}', [GopinathAlankarCatalogueControl
     ->where('selection', $cataloguePath)->name('gopinath-alankar.product');
 Route::get('{selection}', GopinathAlankarCatalogueController::class)
     ->where('selection', $cataloguePath)->name('gopinath-alankar.catalogue');
+
+// Preserve old indexed URLs after removing the public brand prefix.
+Route::get('gopinath-alankar/catalogue/{selection}/design/{slug}', function (Request $request, string $selection, string $slug) {
+    return redirect()->route('gopinath-alankar.product', ['selection' => $selection, 'product' => $slug] + $request->query(), 301);
+})->where('selection', $cataloguePath);
+Route::get('gopinath-alankar/catalogue/{selection}', function (Request $request, string $selection) {
+    return redirect()->route('gopinath-alankar.catalogue', ['selection' => $selection] + $request->query(), 301);
+})->where('selection', $cataloguePath);
+
 Route::name('gopinath-alankar.')->group(function () use ($cataloguePath) {
     foreach (['5-star-promises', 'jewellery-care', 'diamond-guide', 'faq'] as $page) {
         Route::view($page, "gopinath-alankar.$page")->name($page);
