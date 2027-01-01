@@ -344,3 +344,6 @@
 .admin-kyc-actions button { padding: 10px 14px; border: 0; border-radius: 7px; background: #175139; color: #fff; cursor: pointer; }
 .admin-kyc-actions button[value="rejected"] { background: #7f2633; }
 .admin-kyc-empty { padding: 25px; text-align: center; }
+.admin-kyc-swal { padding: 0 !important; text-align: left !important; }
+.admin-kyc-swal-content { margin: 0 !important; padding: 0 !important; }
+.admin-kyc-swal .admin-kyc-request { border: 0; box-shadow: none; }

@@ -7,6 +7,7 @@
     <title>@yield('page-title', 'Dashboard') | Gopinath Alankar Admin</title>
     <link rel="icon" href="{{ asset('assets/gopinath-alankar/brand-monogram.png') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="admin-body">
     @auth('admin')
