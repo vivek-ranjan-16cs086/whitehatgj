@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
-class CustomerVerification
+class CustomerVerification 
 {
     public function details(User $user, Request $request): User
     {
