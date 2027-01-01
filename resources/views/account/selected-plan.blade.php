@@ -13,9 +13,10 @@
         <div>Total contributions<b>₹{{ number_format($amount * $chosen->duration_months, 2) }}</b></div>
     </div>
     @include('account.plan-methods')
-    <p>{{ $setup ? 'Complete KYC and get admin approval to request enrolment.' : 'Request enrolment to confirm this selection.' }} Payments start only after store activation.</p>
+    <p>Request the plan and pay the first installment immediately. KYC approval is required later for store activation.</p>
+    <p>OTP verification is enough to request the plan and pay the first installment. KYC is reviewed before store activation.</p>
     <div class="selection-actions">
-        @if($setup)
+        @if(false)
             <a class="action" href="{{ route('verification.show') }}">{{ $customer->kyc_status === 'pending' ? 'Check review status' : 'Continue verification' }} →</a>
         @else
             <form method="post" action="{{ route('schemes.enrol', $chosen) }}">
