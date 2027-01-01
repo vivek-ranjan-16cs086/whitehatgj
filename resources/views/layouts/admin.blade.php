@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('page-title', 'Dashboard') | Gopinath Alankar Admin</title>
     <link rel="icon" href="{{ asset('assets/gopinath-alankar/brand-monogram.png') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}?v=20270101-login2">
+    <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}?v=20270101-icons3">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="admin-body">

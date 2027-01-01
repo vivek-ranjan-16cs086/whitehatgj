@@ -36,4 +36,4 @@
 @foreach(['jquery.min', 'dataTables.min', 'dataTables.buttons.min', 'jszip.min', 'pdfmake.min', 'vfs_fonts', 'buttons.html5.min'] as $library)
     <script src="{{ asset('assets/vendor/admin-table/'.$library.'.js') }}" defer></script>
 @endforeach
-<script src="{{ asset('assets/js/admin-activities.js') }}" defer></script>
+<script src="{{ asset('assets/js/admin-activities.js') }}?v=20270101-icons3" defer></script>
