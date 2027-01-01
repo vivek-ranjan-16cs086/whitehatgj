@@ -42,8 +42,14 @@ class MobileOtp
         abort_unless(Cache::add($key.':cooldown', true, 60), 429, 'Please wait one minute before requesting a new code.');
         $code = $demo ? '444444' : (string) random_int(100000, 999999);
         try {
-            $sent = $demo || Http::withoutRedirecting()->timeout(8)->withToken(config('mobile.token'))
-                ->post($url, ['phone' => '+91'.$phone, 'otp' => $code])->successful();
+            if ($demo) {
+                $sent = true;
+            } else {
+                $endpoint = rtrim($url, '/').'/'.rawurlencode(config('mobile.token'))
+                    .'/SMS/'.rawurlencode('+91'.$phone).'/'.$code.'/OTP1';
+                $response = Http::withoutRedirecting()->timeout(8)->get($endpoint);
+                $sent = $response->successful() && $response->json('Status') === 'Success';
+            }
         } catch (ConnectionException) {
             $sent = false;
         }
