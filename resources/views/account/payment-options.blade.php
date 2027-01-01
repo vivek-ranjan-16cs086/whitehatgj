@@ -14,7 +14,7 @@
     <div><small>Due date</small><strong>{{ $installment?->due_date->format('j M Y') ?? '—' }}</strong></div>
 </section>
 @if(!$installment)
-    <p class="notice">{{ $enrolment->status === 'pending' ? 'Your request is with the store. Payments open after the store activates your plan and confirms the schedule.' : 'No payment is due right now. Upcoming instalments open on their due date.' }}</p>
+    <p class="notice">{{ $enrolment->status === 'pending' ? 'Pay the first installment online before the store activates your plan.' : 'No payment is due right now. Upcoming instalments open on their due date.' }}</p>
 @endif
 <section class="available">
     <article class="plan">

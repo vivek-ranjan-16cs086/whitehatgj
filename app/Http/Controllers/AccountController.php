@@ -111,7 +111,7 @@ class AccountController extends Controller
         abort_unless($enrolment->user_id === $request->user()->id, 404);
         $request->validate(['installment' => 'sometimes|integer|min:1']);
         $installment = null;
-        if ($enrolment->status === 'active') {
+        if (in_array($enrolment->status, ['pending', 'active'], true)) {
             $unpaid = $enrolment->installments()->where('status', '!=', 'paid')
                 ->whereDate('due_date', '<=', today())->orderBy('due_date');
             $installment = $request->filled('installment')
@@ -137,7 +137,6 @@ class AccountController extends Controller
 
         $created = DB::transaction(function () use ($request, $scheme, $amount) {
             $user = User::lockForUpdate()->findOrFail($request->user()->id);
-            abort_if(config('mobile.enabled') && !$user->canEnrol(), 403, 'Admin approval is required before enrolment.');
             $enrolments = $user->customerSchemes()->where('scheme_id', $scheme->id);
             if (config('mobile.enabled')) {
                 SchemeSelection::whereKey($user->id)->where('scheme_id', $scheme->id)->delete();
@@ -146,11 +145,12 @@ class AccountController extends Controller
                 return false;
             }
 
-            $user->customerSchemes()->create([
+            $enrolment = $user->customerSchemes()->create([
                 'scheme_id' => $scheme->id,
                 'monthly_amount' => $amount,
                 'status' => 'pending',
             ]);
+            $enrolment->installments()->create(['installment_number' => 1, 'due_date' => today(), 'amount' => $amount, 'status' => 'due']);
 
             return true;
         });
@@ -165,7 +165,7 @@ class AccountController extends Controller
     {
         abort_unless($installment->customerScheme->user_id === $request->user()->id, 404);
         if ($installment->status === 'paid') return back()->with('success', 'This installment is already recorded as paid.');
-        abort_unless($installment->customerScheme->status === 'active', 422, 'Only active enrollments can accept payments.');
+        abort_unless(in_array($installment->customerScheme->status, ['pending', 'active'], true), 422, 'This enrollment is not available for payment.');
         abort_unless($installment->isPayable(), 422, 'This installment is not due yet.');
         $key = config('services.razorpay.key');
         $secret = config('services.razorpay.secret');
@@ -208,7 +208,7 @@ class AccountController extends Controller
                 if ($payment->status === 'paid') {
                     return;
                 }
-                abort_unless($enrollment->status === 'active' && $installment->refresh()->status !== 'paid', 409, 'This installment already has a payment or the enrollment is closed. Contact the store to reconcile this charge.');
+                abort_unless(in_array($enrollment->status, ['pending', 'active'], true) && $installment->refresh()->status !== 'paid', 409, 'This installment already has a payment or the enrollment is closed. Contact the store to reconcile this charge.');
                 $payment->update(['status' => 'paid', 'transaction_id' => $data['razorpay_payment_id'], 'receipt_number' => 'GP-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)), 'paid_at' => now()]);
                 $payment->installment()->update(['status' => 'paid']);
                 \App\Models\CustomerScheme::whereKey($enrollment->id)->readyToComplete()->update(['status' => 'completed']);

@@ -136,6 +136,7 @@ class AdminController extends Controller
                 throw \Illuminate\Validation\ValidationException::withMessages(['customer' => 'Approve customer KYC before activation.']);
             }
             abort_unless($customerScheme->status === 'pending', 409, 'This enrollment has already been reviewed.');
+            abort_unless($customerScheme->installments()->where('installment_number', 1)->where('status', 'paid')->exists(), 422, 'The first installment must be paid before activation.');
             $data['monthly_amount'] = $customerScheme->scheme->monthly_amount ?? $data['monthly_amount'];
             $scheme = $customerScheme->scheme;
             $start = \Illuminate\Support\Carbon::parse($data['start_date']);
@@ -143,7 +144,7 @@ class AdminController extends Controller
             if ($scheme->due_day < $start->day) $firstDueMonth->addMonth();
             $lastDue = $firstDueMonth->copy()->addMonths($scheme->duration_months - 1)->day($scheme->due_day);
             $customerScheme->update(['status' => 'active', 'monthly_amount' => $data['monthly_amount'], 'start_date' => $start->toDateString(), 'maturity_date' => $lastDue->toDateString(), 'admin_notes' => $data['admin_notes'] ?? null]);
-            for ($i = 0; $i < $scheme->duration_months; $i++) {
+            for ($i = 1; $i < $scheme->duration_months; $i++) {
                 $dueMonth = $firstDueMonth->copy()->addMonths($i);
                 $due = $dueMonth->day(min($scheme->due_day, $dueMonth->daysInMonth));
                 $status = $due->lt(today()) ? 'overdue' : ($due->isToday() ? 'due' : 'upcoming');
@@ -168,8 +169,8 @@ class AdminController extends Controller
             if ($installment->status === 'paid') {
                 throw ValidationException::withMessages(['installment' => 'This installment is already paid. No additional payment was recorded.']);
             }
-            if ($enrollment->status !== 'active') {
-                throw ValidationException::withMessages(['installment' => 'Only active enrollments can accept payments.']);
+            if (!in_array($enrollment->status, ['pending', 'active'], true)) {
+                throw ValidationException::withMessages(['installment' => 'This enrollment is not available for payment.']);
             }
             if (round((float) $data['amount'], 2) !== round((float) $installment->amount, 2)) {
                 throw ValidationException::withMessages(['amount' => 'Enter the full installment amount of ₹'.number_format((float) $installment->amount, 2).'.']);

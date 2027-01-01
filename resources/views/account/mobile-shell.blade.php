@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/access.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/mobile-account.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('assets/css/otp.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/gopinath.css') }}">
     @stack('account-styles')
 </head>
 <body>
@@ -64,5 +65,6 @@
     </section>
 </main>
 @endif
+@include('gopinath-alankar.footer')
 </body>
 </html>

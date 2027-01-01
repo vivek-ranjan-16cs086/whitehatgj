@@ -93,8 +93,8 @@
         @if($plan->scheme->company_benefit)<p>{{ $plan->scheme->company_benefit }}</p>@endif
         @if($plan->status === 'pending')
             @include('account.plan-methods')
-            <p>Waiting for the store to confirm your start date. Your first payment will be available after activation.</p>
-            <a class="action" href="{{ route('account.payment-options', $plan) }}">View payment options →</a>
+            <p>Pay the first installment now. KYC verification and payment are both required before the store activates this plan.</p>
+            <a class="action" href="{{ route('account.payment-options', $plan) }}">Pay first installment →</a>
         @endif
         @if($calendar->isNotEmpty())
             @include('account.instalment-records')
