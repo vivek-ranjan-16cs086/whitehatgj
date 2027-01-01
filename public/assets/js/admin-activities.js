@@ -22,7 +22,7 @@
                 button.className = 'mini-button kyc-action-button';
                 button.title = 'Review KYC';
                 button.setAttribute('aria-label', 'Review KYC');
-                button.textContent = 'KYC';
+                button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"></path><path d="m8 12 3 3 5-6"></path></svg>';
                 button.onclick = () => {
                     const customerId = url.replace('#kyc-popup-', '');
                     if (typeof window.openKycCustomer === 'function') window.openKycCustomer(customerId);
