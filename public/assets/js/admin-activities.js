@@ -50,6 +50,7 @@
             button.textContent = ({ Edit: '✎', Delete: '×', Block: '⊘', Reactivate: '↻', KYC: '◈', Receipt: '▣' })[label] || '•';
             button.textContent = label === 'Edit' ? '✎' : label === 'Delete' ? '×' : label;
             button.textContent = ({ Edit: '✎', Delete: '×', Block: '⊘', Reactivate: '↻', KYC: '◈', Receipt: '▣' })[label] || '•';
+            if (label === 'KYC') button.textContent = '✓';
             form.append(button);
             group.append(form);
         }
