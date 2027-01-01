@@ -376,3 +376,5 @@
 .record-actions .mini-button[title="Block"]::before { content:'⊘'; font-size:18px; }
 .record-actions .mini-button[title="Reactivate"]::before { content:'↻'; font-size:18px; }
 .record-actions .mini-button:hover::after { content: attr(title); position: absolute; z-index: 20; margin-top: -58px; padding: 6px 9px; border-radius: 6px; background: #15243b; color: #fff; font-size: 11px; white-space: nowrap; pointer-events: none; }
+.record-actions .mini-button::before { content: none !important; }
+.record-actions .mini-button i { font-size: 15px; line-height: 1; }
