@@ -366,6 +366,7 @@
 .admin-kyc-swal .admin-kyc-images a:hover img { transform: translateY(-2px); box-shadow: 0 8px 18px #19345f22; }
 .admin-kyc-swal .admin-kyc-actions button { font-weight: 700; }
 .record-actions { display:inline-flex !important; flex-wrap:nowrap !important; width:max-content; gap:4px; align-items:center; white-space:nowrap; }
+.record-actions > form { display:inline-flex !important; width:auto !important; margin:0 !important; padding:0 !important; }
 .record-actions .mini-button { width:28px; min-width:28px; height:28px; padding:0; display:inline-flex; align-items:center; justify-content:center; font-size:16px; line-height:1; border-radius:5px; }
 .record-actions .mini-button[title="KYC"] { background: #a77b2e; color: #fff; }
 .record-actions .mini-button[title="KYC"] { width:30px; min-width:30px; height:30px; padding:0; }
@@ -380,5 +381,7 @@
 .record-actions .mini-button i { font-size: 15px; line-height: 1; }
 .record-actions .mini-button[title="KYC"] { font-size:0 !important; background:#a77b2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center/16px 16px no-repeat !important; }
 .record-actions .kyc-action-button { width:28px; min-width:28px; height:28px; padding:0; background:#a77b2e; color:#fff; border-radius:5px; display:inline-flex; align-items:center; justify-content:center; }
+.record-actions .kyc-action-button { font-size:0 !important; overflow:hidden; }
 .record-actions .kyc-action-button svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.record-actions .kyc-action-button::before { content:'✓'; font-size:15px; line-height:1; }
 .record-actions .mini-button[title="Block"], .record-actions .mini-button[title="Reactivate"] { font-size:0 !important; }
