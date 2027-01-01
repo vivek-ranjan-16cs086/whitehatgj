@@ -121,9 +121,13 @@ class SavingsPlanTest extends TestCase
         $enrollment = $customer->customerSchemes()->sole();
         $options = route('account.payment-options', $enrollment);
         $this->get(route('account.dashboard'))->assertOk()->assertSee($options);
-        $this->get($options)->assertOk()->assertSee('Pay in store')->assertDontSee('Continue to checkout')
-            ->assertDontSee('Show payment slip');
+        $this->get($options)->assertOk()->assertSee('Pay in store')->assertSee('Continue to checkout')
+            ->assertSee('Show payment slip');
         $this->actingAs(User::factory()->create(), 'web')->get($options)->assertNotFound();
+        $first = $enrollment->installments()->where('installment_number', 1)->firstOrFail();
+        $this->actingAs($staff, 'admin')->post(route('admin.installments.cash', $first), [
+            'amount' => 2500, 'paid_at' => '2026-12-05',
+        ])->assertRedirect();
         $this->actingAs($staff, 'admin')->post(route('admin.enrolments.activate', $enrollment), [
             'start_date' => '2026-10-06',
             'monthly_amount' => 1,
@@ -132,29 +136,29 @@ class SavingsPlanTest extends TestCase
         $this->assertSame('2500.00', $enrollment->monthly_amount);
         $this->assertSame('2026-12-05', $enrollment->maturity_date->toDateString());
         $installments = $enrollment->installments()->orderBy('installment_number')->get();
-        $this->assertSame(['overdue', 'due'], $installments->pluck('status')->all());
+        $this->assertSame(['paid', 'due'], $installments->pluck('status')->all());
 
         $this->actingAs($customer, 'web')->get(route('account.dashboard'))->assertOk()->assertSee('Next due');
         config(['services.razorpay.key' => null, 'services.razorpay.secret' => null]);
         $this->get(route('account.payments'))->assertOk()->assertSee('Pay now')
-            ->assertSee($options.'?installment='.$installments->first()->id);
+            ->assertSee($options.'?installment='.$installments->last()->id);
         $this->get($options)->assertOk()->assertSee('Online checkout is currently unavailable')
             ->assertSee('Show payment slip')->assertSee('Unpaid')->assertSee('Net banking')
             ->assertDontSee(route('installments.pay', $installments->first()));
-        $this->assertDatabaseCount('payments', 0);
+        $this->assertDatabaseCount('payments', 1);
         config(['services.razorpay.key' => 'test', 'services.razorpay.secret' => 'test']);
-        $this->get($options)->assertOk()->assertSee(route('installments.pay', $installments->first()));
+        $this->get($options)->assertOk()->assertSee(route('installments.pay', $installments->last()));
         $this->get($options.'?installment='.$installments->last()->id)->assertOk()
             ->assertSee(route('installments.pay', $installments->last()));
         $this->get($options.'?installment=999999')->assertNotFound();
         $this->actingAs($staff, 'admin');
 
-        foreach ($installments as $index => $installment) {
+        foreach ($installments->skip(1) as $installment) {
             $this->post(route('admin.installments.cash', $installment), [
                 'amount' => 2500,
                 'paid_at' => '2026-12-05',
             ])->assertRedirect();
-            $this->assertSame($index === 0 ? 'active' : 'completed', $enrollment->refresh()->status);
+            $this->assertSame('completed', $enrollment->refresh()->status);
         }
 
         $receipt = $installments->last()->payments()->sole();
