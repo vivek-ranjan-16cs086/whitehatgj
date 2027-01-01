@@ -16,14 +16,22 @@
         const group = document.createElement('div');
         group.className = 'record-actions';
         for (const [label, url, method = 'GET'] of actions) {
-            if (label === 'KYC' && url === '#kyc-popup') {
+            if (label === 'KYC' && url.startsWith('#kyc-popup-')) {
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'mini-button kyc-action-button';
                 button.title = 'Review KYC';
                 button.setAttribute('aria-label', 'Review KYC');
-                button.textContent = '🛡';
-                button.onclick = () => document.getElementById('kyc-popup')?.showModal();
+                button.textContent = 'KYC';
+                button.onclick = () => {
+                    const dialog = document.getElementById('kyc-popup');
+                    const customerId = url.replace('#kyc-popup-', '');
+                    if (!dialog) return;
+                    dialog.querySelectorAll('[data-kyc-customer]').forEach(card => {
+                        card.hidden = card.dataset.kycCustomer !== customerId;
+                    });
+                    dialog.showModal();
+                };
                 group.append(button);
                 continue;
             }

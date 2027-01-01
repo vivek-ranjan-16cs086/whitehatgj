@@ -5,7 +5,7 @@
     </div>
     <div class="admin-kyc-popup-list">
         @forelse($customers as $customer)
-            <article class="admin-kyc-request">
+            <article class="admin-kyc-request" data-kyc-customer="{{ $customer->id }}" hidden>
                 <div>
                     <h3>{{ $customer->name }}</h3>
                     <p>{{ $customer->phone }} · {{ $customer->email }} · DOB {{ $customer->date_of_birth?->format('d M Y') }}</p>

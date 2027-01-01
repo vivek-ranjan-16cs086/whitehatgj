@@ -297,7 +297,7 @@ class AdminListController extends Controller
         if ($module === 'customers') {
             $buttons[] = [$status === 'Active' ? 'Block' : 'Reactivate', route('admin.customers.status', $id), 'POST'];
             if (config('mobile.enabled')) {
-                $buttons[] = ['KYC', '#kyc-popup'];
+                $buttons[] = ['KYC', '#kyc-popup-'.$id];
             }
         }
         if ($module === 'payments' && $status === 'Paid') {
