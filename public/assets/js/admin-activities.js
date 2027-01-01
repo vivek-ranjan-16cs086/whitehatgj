@@ -50,7 +50,7 @@
             button.textContent = ({ Edit: '✎', Delete: '×', Block: '⊘', Reactivate: '↻', KYC: '◈', Receipt: '▣' })[label] || '•';
             button.textContent = label === 'Edit' ? '✎' : label === 'Delete' ? '×' : label;
             button.textContent = ({ Edit: '✎', Delete: '×', Block: '⊘', Reactivate: '↻', KYC: '◈', Receipt: '▣' })[label] || '•';
-            if (label === 'KYC') button.textContent = '✓';
+            if (label === 'KYC') button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.8 7.5 9.5 7.5 9.5s7.5-4.7 7.5-9.5V6z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>';
             form.append(button);
             group.append(form);
         }

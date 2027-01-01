@@ -368,5 +368,6 @@
 .record-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 .record-actions .mini-button { width: 34px; min-width:34px; height:34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; line-height:1; border-radius:6px; }
 .record-actions .mini-button[title="KYC"] { background: #a77b2e; color: #fff; }
-.record-actions .mini-button[title="KYC"] { width:34px; min-width:34px; font-size:18px; font-weight:800; }
+.record-actions .mini-button[title="KYC"] { width:30px; min-width:30px; height:30px; padding:0; }
+.record-actions .mini-button[title="KYC"] svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .record-actions .mini-button:hover::after { content: attr(title); position: absolute; z-index: 20; margin-top: -58px; padding: 6px 9px; border-radius: 6px; background: #15243b; color: #fff; font-size: 11px; white-space: nowrap; pointer-events: none; }
