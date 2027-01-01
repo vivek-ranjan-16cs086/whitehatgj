@@ -23,6 +23,7 @@ class SchemeInstallment extends Model
 
     public function isPayable(): bool
     {
-        return in_array($this->paymentState(), ['due', 'missed'], true);
+        return $this->customerScheme?->status !== 'defaulted'
+            && in_array($this->paymentState(), ['due', 'missed'], true);
     }
 }

@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class CustomerScheme extends Model
 {
-    protected $fillable = ['user_id', 'scheme_id', 'status', 'monthly_amount', 'start_date', 'maturity_date', 'admin_notes'];
+    protected $fillable = ['user_id', 'scheme_id', 'status', 'monthly_amount', 'start_date', 'maturity_date', 'admin_notes', 'defaulted_at'];
 
     protected function casts(): array
     {
-        return ['monthly_amount' => 'decimal:2', 'start_date' => 'date', 'maturity_date' => 'date'];
+        return ['monthly_amount' => 'decimal:2', 'start_date' => 'date', 'maturity_date' => 'date', 'defaulted_at' => 'datetime'];
     }
 
     public function user() { return $this->belongsTo(User::class); }

@@ -161,6 +161,16 @@
                     didOpen: popup => popup.querySelectorAll('form').forEach(form => form.addEventListener('submit', () => Swal.showLoading(), { once: true }))
                 });
             }
+            window.openKycCustomer = function (customerId) {
+                const card = document.querySelector(`#kyc-popup [data-kyc-customer="${CSS.escape(String(customerId))}"]`);
+                if (!card || typeof Swal === 'undefined') {
+                    Swal?.fire({ icon: 'info', title: 'KYC documents unavailable', text: 'This customer has no document currently waiting for review.', confirmButtonColor: '#2859a6' });
+                    return;
+                }
+                const copy = card.cloneNode(true);
+                copy.hidden = false;
+                Swal.fire({ title: 'KYC verification', html: copy, width: 900, showConfirmButton: false, showCloseButton: true, focusConfirm: false, customClass: { popup: 'admin-kyc-swal', htmlContainer: 'admin-kyc-swal-content' }, didOpen: popup => popup.querySelectorAll('form').forEach(form => form.addEventListener('submit', () => Swal.showLoading(), { once: true })) });
+            };
             const menu = document.querySelector('.admin-menu-button');
             const mobile = matchMedia('(max-width: 800px)');
             function showSidebar(open) {

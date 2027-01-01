@@ -24,23 +24,8 @@
                 button.setAttribute('aria-label', 'Review KYC');
                 button.textContent = 'KYC';
                 button.onclick = () => {
-                    const dialog = document.getElementById('kyc-popup');
                     const customerId = url.replace('#kyc-popup-', '');
-                    const card = dialog?.querySelector(`[data-kyc-customer="${customerId}"]`);
-                    if (!card || typeof Swal === 'undefined') return;
-                    Swal.fire({
-                        html: card.innerHTML,
-                        width: 900,
-                        showConfirmButton: false,
-                        showCloseButton: true,
-                        customClass: { popup: 'admin-kyc-swal', htmlContainer: 'admin-kyc-swal-content' },
-                        didOpen: () => {
-                            const popup = Swal.getPopup();
-                            popup.querySelectorAll('form').forEach(form => {
-                                form.addEventListener('submit', () => Swal.showLoading(), {once: true});
-                            });
-                        }
-                    });
+                    if (typeof window.openKycCustomer === 'function') window.openKycCustomer(customerId);
                 };
                 group.append(button);
                 continue;
