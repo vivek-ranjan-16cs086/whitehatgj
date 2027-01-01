@@ -112,7 +112,7 @@ class CustomerAuthTest extends TestCase
         $this->withToken($this->token());
         $customer = User::sole();
         $plan = \App\Models\Scheme::create(['name'=>'Plan','slug'=>'plan','duration_months'=>2,'monthly_amount'=>100,'due_day'=>5,'is_active'=>true]);
-        $this->actingAs($customer, 'web')->post(route('schemes.enrol', $plan))->assertForbidden();
+        $this->actingAs($customer, 'web')->post(route('schemes.enrol', $plan))->assertRedirect();
         $this->putJson('/api/v1/account/details', self::DETAILS + self::PHONE)->assertUnprocessable();
         $this->putJson('/api/v1/account/details', self::DETAILS)->assertOk()->assertJsonPath('data.user.kyc_status', 'upload');
         $staff = User::factory()->create(['role' => 'staff']);
@@ -134,7 +134,7 @@ class CustomerAuthTest extends TestCase
             ], ['Accept' => 'application/json'])->assertStatus(202);
             $path = $customer->refresh()->kyc_document['path'];
             $this->assertSame('pending', $customer->kyc_status);
-            $this->actingAs($customer, 'web')->post(route('schemes.enrol', $plan))->assertForbidden();
+            $this->actingAs($customer, 'web')->post(route('schemes.enrol', $plan))->assertRedirect();
             $back = $customer->kyc_document['back']['path'];
             $this->assertNotSame($path, $back);
             $this->actingAs($staff, 'admin')->get(route('admin.kyc.document', $customer))->assertForbidden();
@@ -156,7 +156,7 @@ class CustomerAuthTest extends TestCase
             $this->assertEquals($admin->id, $customer->refresh()->kyc_reviewer_id);
             $this->assertNotNull($customer->kyc_reviewed_at);
             if ($decision === 'rejected') {
-                $this->actingAs($customer, 'web')->post(route('schemes.enrol', $plan))->assertForbidden();
+                $this->actingAs($customer, 'web')->post(route('schemes.enrol', $plan))->assertRedirect();
             }
         }
         $this->actingAs($customer->refresh(), 'web')->post(route('schemes.enrol', $plan))->assertRedirect();

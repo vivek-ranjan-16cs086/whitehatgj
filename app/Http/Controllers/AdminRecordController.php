@@ -113,6 +113,7 @@ class AdminRecordController extends Controller
                     throw ValidationException::withMessages(['scheme_id' => !$amount ? 'Enter the monthly amount.' : 'This customer already has a pending or active enrollment.']);
                 }
                 $row = $user->customerSchemes()->create(['scheme_id'=>$scheme->id,'monthly_amount'=>$amount,'status'=>'pending']);
+                $row->installments()->create(['installment_number'=>1,'due_date'=>today(),'amount'=>$amount,'status'=>'due']);
                 if (config('mobile.enabled')) {
                     \App\Models\SchemeSelection::whereKey($user->id)->where('scheme_id', $scheme->id)->delete();
                 }

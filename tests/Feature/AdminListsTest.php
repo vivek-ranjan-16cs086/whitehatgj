@@ -113,9 +113,11 @@ class AdminListsTest extends TestCase
             ->assertRedirect(route('admin.enrolments.index'));
         $enrollment = CustomerScheme::firstOrFail();
         $this->get(route("admin.enrolments.edit", $enrollment->id))->assertOk();
+        $first = $enrollment->installments()->firstOrFail();
+        $this->post(route('admin.payments.store'), ['installment'=>$first->id,'amount'=>100,'paid_at'=>today()->toDateString()])->assertRedirect();
         $this->post(route("admin.installments.store"), ['enrollment'=>$enrollment->id,'start_date'=>today()->toDateString(),'monthly_amount'=>100])
             ->assertRedirect();
-        $installment = $enrollment->installments()->firstOrFail();
+        $installment = $enrollment->installments()->where('status', '!=', 'paid')->firstOrFail();
         $this->get(route("admin.installments.edit", $installment->id))->assertOk();
         $this->getJson(route("admin.installments.ajax-list"))->assertJsonCount(2,'data');
         $this->get(route('admin.dashboard'))->assertOk()->assertSee('Record cash payment');
@@ -124,14 +126,14 @@ class AdminListsTest extends TestCase
             ->assertOk()->assertSee('cash-search')->assertSee($customer->phone)->assertSee('#'.$installment->id);
         $this->post(route('admin.payments.store'), ['installment'=>$installment->id,'amount'=>50,'paid_at'=>today()->toDateString()])
             ->assertSessionHasErrors('amount');
-        $this->assertDatabaseCount('payments', 0);
+        $this->assertDatabaseCount('payments', 1);
         $this->post(route("admin.payments.store"), ['installment'=>$installment->id,'amount'=>100,'paid_at'=>today()->toDateString()])
             ->assertRedirect(route('admin.payments.index'));
         $this->get(route('admin.payments.index'))->assertOk()->assertSee('View / print cash receipt');
         $this->post(route('admin.payments.store'), ['installment'=>$installment->id,'amount'=>100,'paid_at'=>today()->toDateString()])
             ->assertSessionHasErrors('installment');
-        $this->assertDatabaseCount('payments', 1);
-        $this->getJson(route("admin.payments.ajax-list"))->assertOk()->assertJsonCount(1,'data')->assertSee('Receipt');
+        $this->assertDatabaseCount('payments', 2);
+        $this->getJson(route("admin.payments.ajax-list"))->assertOk()->assertJsonCount(2,'data')->assertSee('Receipt');
         $payment = $installment->payments()->firstOrFail();
         $this->get(route('admin.payments.receipt', $payment))->assertOk()->assertSee($payment->receipt_number)->assertSee('Cash');
         $this->assertSame('paid', $installment->refresh()->status);
@@ -139,6 +141,6 @@ class AdminListsTest extends TestCase
         $this->get(route("admin.payments.edit", $payment))->assertOk();
         $this->put(route("admin.payments.update", $payment), ['amount'=>1,'remarks'=>'Checked'])->assertRedirect();
         $this->assertDatabaseHas('payments',['id'=>$payment->id,'amount'=>100,'remarks'=>'Checked']);
-        $this->getJson(route("admin.installments.ajax-list").'?mode=cash')->assertJsonCount(1,'data');
+        $this->getJson(route("admin.installments.ajax-list").'?mode=cash')->assertJsonCount(2,'data');
     }
 }
