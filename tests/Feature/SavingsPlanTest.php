@@ -120,6 +120,7 @@ class SavingsPlanTest extends TestCase
         $this->actingAs($customer)->post(route('schemes.enrol', $plan))->assertRedirect();
         $enrollment = $customer->customerSchemes()->sole();
         $options = route('account.payment-options', $enrollment);
+        config(['services.razorpay.key' => 'test', 'services.razorpay.secret' => 'test']);
         $this->get(route('account.dashboard'))->assertOk()->assertSee($options);
         $this->get($options)->assertOk()->assertSee('Pay in store')->assertSee('Continue to checkout')
             ->assertSee('Show payment slip');
