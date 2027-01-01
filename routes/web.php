@@ -9,6 +9,7 @@ use App\Http\Controllers\AdminContentController;
 use App\Http\Controllers\GopinathAlankarCatalogueController;
 use App\Http\Controllers\StorefrontController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 $cataloguePath = '(?:'.implode('|', array_map(
@@ -17,6 +18,11 @@ $cataloguePath = '(?:'.implode('|', array_map(
 )).')';
 
 Route::get('/', [GopinathAlankarCatalogueController::class, 'landing'])->name('home');
+Route::get('/clear', function () {
+    abort_unless(auth('admin')->user()?->is_active, 403);
+    Artisan::call('optimize:clear');
+    return response('Application cache cleared.', 200);
+})->middleware('auth:admin')->name('maintenance.clear');
 Route::get('/gopinath', [StorefrontController::class, 'home'])->name('gopinath.home');
 Route::get('{selection}/design/{product:slug}', [GopinathAlankarCatalogueController::class, 'product'])
     ->where('selection', $cataloguePath)->name('gopinath-alankar.product');
